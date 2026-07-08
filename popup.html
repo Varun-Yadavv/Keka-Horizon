@@ -1,0 +1,621 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <style>
+      :root {
+        --bg-color: #f8fafc;
+        --text-color: #1e293b;
+        --text-muted: #94a3b8;
+        --brand-color: #4f46e5;
+        --header-bg: #f8fafc;
+        --header-border: #f1f5f9;
+        
+        --card-bg: linear-gradient(135deg, #0f172a, #0b0f19);
+        --card-text: #ffffff;
+        --card-title-color: #94a3b8;
+        --card-badge-bg: #1e293b;
+        --card-badge-border: #334155;
+        --card-divider: #334155;
+        
+        --progress-track: #1e293b;
+        --progress-fill: #6366f1;
+        --card-footer-text: #64748b;
+        --card-footer-active: #818cf8;
+        
+        --input-container-bg: #ffffff;
+        --input-container-border: #e2e8f0;
+        --input-container-text: #334155;
+        --input-bg: #f8fafc;
+        --input-border: #cbd5e1;
+        --input-text: #0f172a;
+        
+        --timeline-bar: #f1f5f9;
+        --log-indicator-bg: #ffffff;
+        --log-indicator-border: #f8fafc;
+        --log-text: #334155;
+        --log-muted: #94a3b8;
+        
+        --success-color: #10b981;
+        --danger-color: #f43f5e;
+      }
+
+      /* Midnight Slate Theme (Default Slate Dark) */
+      body.theme-midnight {
+        --bg-color: #0b0f19;
+        --text-color: #f8fafc;
+        --text-muted: #64748b;
+        --brand-color: #38bdf8;
+        --header-bg: #0f172a;
+        --header-border: #1e293b;
+        
+        --card-bg: linear-gradient(135deg, #1e293b, #0f172a);
+        --card-text: #ffffff;
+        --card-title-color: #94a3b8;
+        --card-badge-bg: #0f172a;
+        --card-badge-border: #334155;
+        --card-divider: #334155;
+        
+        --progress-track: #0f172a;
+        --progress-fill: #38bdf8;
+        --card-footer-text: #94a3b8;
+        --card-footer-active: #38bdf8;
+        
+        --input-container-bg: #0f172a;
+        --input-container-border: #1e293b;
+        --input-container-text: #f8fafc;
+        --input-bg: #1e293b;
+        --input-border: #334155;
+        --input-text: #ffffff;
+        
+        --timeline-bar: #1e293b;
+        --log-indicator-bg: #0f172a;
+        --log-indicator-border: #1e293b;
+        --log-text: #e2e8f0;
+        --log-muted: #64748b;
+        
+        --success-color: #34d399;
+        --danger-color: #f43f5e;
+      }
+
+      /* Aesthetic Retro Theme (Burnt Orange & Deep Teal) */
+      body.theme-retro {
+        --bg-color: #fbfaf7;
+        --text-color: #2b4c59;
+        --text-muted: #8ba2ab;
+        --brand-color: #f26419;
+        --header-bg: #f3efe6;
+        --header-border: #e7dfd1;
+        
+        --card-bg: linear-gradient(135deg, #2b4c59, #1b323b);
+        --card-text: #fbfaf7;
+        --card-title-color: #e7dfd1;
+        --card-badge-bg: #1b323b;
+        --card-badge-border: #365e6d;
+        --card-divider: #365e6d;
+        
+        --progress-track: #1b323b;
+        --progress-fill: #f26419;
+        --card-footer-text: #cbd5e1;
+        --card-footer-active: #fbfaf7;
+        
+        --input-container-bg: #f3efe6;
+        --input-container-border: #e7dfd1;
+        --input-container-text: #2b4c59;
+        --input-bg: #fbfaf7;
+        --input-border: #cbd5e1;
+        --input-text: #1b323b;
+        
+        --timeline-bar: #cbd5e1;
+        --log-indicator-bg: #fbfaf7;
+        --log-indicator-border: #f3efe6;
+        --log-text: #2b4c59;
+        --log-muted: #8ba2ab;
+        
+        --success-color: #06b6d4;
+        --danger-color: #f26419;
+      }
+
+      /* Electric Aurora Theme (Glass Cyberpunk Magenta & Cyan) */
+      body.theme-aurora {
+        --bg-color: #090514;
+        --text-color: #e2dcf4;
+        --text-muted: #8b5cf6;
+        --brand-color: #ec4899;
+        --header-bg: #120a26;
+        --header-border: #231548;
+        
+        --card-bg: linear-gradient(135deg, #2d0b5a, #120a26);
+        --card-text: #ffffff;
+        --card-title-color: #a78bfa;
+        --card-badge-bg: #120a26;
+        --card-badge-border: #392475;
+        --card-divider: #392475;
+        
+        --progress-track: #120a26;
+        --progress-fill: linear-gradient(90deg, #ec4899, #06b6d4);
+        --card-footer-text: #a78bfa;
+        --card-footer-active: #22d3ee;
+        
+        --input-container-bg: #120a26;
+        --input-container-border: #231548;
+        --input-container-text: #e2dcf4;
+        --input-bg: #1c113a;
+        --input-border: #392475;
+        --input-text: #ffffff;
+        
+        --timeline-bar: #231548;
+        --log-indicator-bg: #120a26;
+        --log-indicator-border: #231548;
+        --log-text: #e2dcf4;
+        --log-muted: #8b5cf6;
+        
+        --success-color: #22d3ee;
+        --danger-color: #ec4899;
+      }
+
+      /* Emerald Forest Theme (Calm Botanical Pine & Sage) */
+      body.theme-emerald {
+        --bg-color: #f0f5f2;
+        --text-color: #1f2937;
+        --text-muted: #6b7280;
+        --brand-color: #065f46;
+        --header-bg: #e2ebe6;
+        --header-border: #cbdcd1;
+        
+        --card-bg: linear-gradient(135deg, #14532d, #062f22);
+        --card-text: #ffffff;
+        --card-title-color: #a7f3d0;
+        --card-badge-bg: #062f22;
+        --card-badge-border: #166534;
+        --card-divider: #166534;
+        
+        --progress-track: #062f22;
+        --progress-fill: #34d399;
+        --card-footer-text: #a7f3d0;
+        --card-footer-active: #34d399;
+        
+        --input-container-bg: #e2ebe6;
+        --input-container-border: #cbdcd1;
+        --input-container-text: #1f2937;
+        --input-bg: #f0f5f2;
+        --input-border: #cbdcd1;
+        --input-text: #0f2d1e;
+        
+        --timeline-bar: #cbdcd1;
+        --log-indicator-bg: #f0f5f2;
+        --log-indicator-border: #e2ebe6;
+        --log-text: #1f2937;
+        --log-muted: #6b7280;
+        
+        --success-color: #34d399;
+        --danger-color: #e11d48;
+      }
+
+      /* Silver Nord Theme (Crisp Nordic Icy Light Mode) */
+      body.theme-nord {
+        --bg-color: #eceff4;
+        --text-color: #2e3440;
+        --text-muted: #4c566a;
+        --brand-color: #5e81ac;
+        --header-bg: #ffffff;
+        --header-border: #e5e7eb;
+        
+        --card-bg: linear-gradient(135deg, #4c566a, #2e3440);
+        --card-text: #ffffff;
+        --card-title-color: #d8dee9;
+        --card-badge-bg: #2e3440;
+        --card-badge-border: #434c5e;
+        --card-divider: #434c5e;
+        
+        --progress-track: #2e3440;
+        --progress-fill: #88c0d0;
+        --card-footer-text: #d8dee9;
+        --card-footer-active: #8fbcbb;
+        
+        --input-container-bg: #ffffff;
+        --input-container-border: #e5e7eb;
+        --input-container-text: #2e3440;
+        --input-bg: #f3f4f6;
+        --input-border: #d8dee9;
+        --input-text: #2e3440;
+        
+        --timeline-bar: #d8dee9;
+        --log-indicator-bg: #ffffff;
+        --log-indicator-border: #eceff4;
+        --log-text: #2e3440;
+        --log-muted: #4c566a;
+        
+        --success-color: #8fbcbb;
+        --danger-color: #bf616a;
+      }
+
+      body {
+        margin: 0;
+        width: 360px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      .header {
+        padding: 20px 24px 16px 24px;
+        background-color: var(--header-bg);
+        border-bottom: 1px solid var(--header-border);
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+      }
+      .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .brand {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--brand-color);
+        transition: color 0.3s ease;
+      }
+      .badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--success-color);
+        box-shadow: 0 0 8px var(--success-color);
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      }
+      .badge-dot.inactive {
+        background-color: var(--text-muted);
+        box-shadow: none;
+      }
+      .date-title {
+        font-size: 24px;
+        font-weight: 300;
+        color: var(--text-color);
+        transition: color 0.3s ease;
+      }
+      .date-subtitle {
+        font-size: 13px;
+        color: var(--text-muted);
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+      
+      /* Theme Selector styles */
+      .theme-switcher {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .theme-pill {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        cursor: pointer;
+        padding: 0;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        outline: none;
+      }
+      .theme-pill:hover {
+        transform: scale(1.2);
+      }
+      .theme-pill.active {
+        transform: scale(1.3);
+        box-shadow: 0 0 0 2px var(--brand-color);
+        border-color: var(--header-bg) !important;
+      }
+      
+      .card {
+        margin: 16px 24px;
+        padding: 20px;
+        background: var(--card-bg);
+        color: var(--card-text);
+        border-radius: 20px;
+        box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .card-title {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--card-title-color);
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+      .card-badge {
+        font-size: 9px;
+        font-weight: 700;
+        padding: 2px 8px;
+        background-color: var(--card-badge-bg);
+        color: var(--success-color);
+        border-radius: 9999px;
+        border: 1px solid var(--card-badge-border);
+        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+      }
+      .duration {
+        font-family: monospace;
+        font-size: 38px;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+        transition: color 0.3s ease;
+      }
+      .duration span {
+        font-family: -apple-system, sans-serif;
+        font-size: 16px;
+        color: var(--card-title-color);
+        margin-left: 4px;
+        text-transform: uppercase;
+        transition: color 0.3s ease;
+      }
+      .progress-bar-container {
+        height: 6px;
+        background-color: var(--progress-track);
+        border-radius: 9999px;
+        overflow: hidden;
+        margin-bottom: 8px;
+        transition: background-color 0.3s ease;
+      }
+      .progress-bar {
+        height: 100%;
+        background: var(--progress-fill);
+        border-radius: 9999px;
+        transition: width 0.3s ease, background 0.3s ease;
+      }
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        color: var(--card-footer-text);
+        transition: color 0.3s ease;
+      }
+      .card-footer .active-target {
+        color: var(--card-footer-active);
+        font-weight: 700;
+        transition: color 0.3s ease;
+      }
+      
+      /* Mapped Estimated Out elements */
+      .card-divider-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid var(--card-divider);
+        padding-top: 10px;
+        margin-top: 8px;
+        transition: border-color 0.3s ease;
+      }
+      .card-divider-label {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--card-title-color);
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+      .card-divider-value {
+        font-family: monospace;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--card-footer-active);
+        transition: color 0.3s ease;
+      }
+
+      /* Manual Adjustment input container elements */
+      .adjustment-container {
+        margin: 0 24px 16px 24px;
+        padding: 14px 16px;
+        background-color: var(--input-container-bg);
+        border: 1px solid var(--input-container-border);
+        border-radius: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+      }
+      .adjustment-title {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--input-container-text);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        transition: color 0.3s ease;
+      }
+      .adjustment-desc {
+        font-size: 10px;
+        color: var(--log-muted);
+        margin-top: 2px;
+        transition: color 0.3s ease;
+      }
+      .early-leave-input {
+        width: 60px;
+        padding: 6px 8px;
+        border: 1px solid var(--input-border);
+        border-radius: 8px;
+        font-family: monospace;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: center;
+        color: var(--input-text);
+        outline: none;
+        background-color: var(--input-bg);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+      }
+      .early-leave-input:focus {
+        border-color: var(--brand-color);
+        box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+      }
+
+      .section-title {
+        padding: 0 24px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+        transition: color 0.3s ease;
+      }
+      .logs-container {
+        padding: 0 24px;
+        max-height: 200px;
+        overflow-y: auto;
+        position: relative;
+        margin-bottom: 24px;
+      }
+      .timeline-bar {
+        position: absolute;
+        left: 35px;
+        top: 8px;
+        bottom: 8px;
+        width: 1px;
+        background-color: var(--timeline-bar);
+        z-index: 1;
+        transition: background-color 0.3s ease;
+      }
+      .log-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 16px;
+        position: relative;
+        z-index: 2;
+      }
+      .log-indicator {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: var(--log-indicator-bg);
+        border: 4px solid var(--log-indicator-border);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+      }
+      .log-indicator-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+      }
+      .in-dot { background-color: var(--success-color); }
+      .out-dot { background-color: var(--danger-color); }
+      .log-info {
+        display: flex;
+        flex-direction: column;
+      }
+      .log-type {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--log-text);
+        transition: color 0.3s ease;
+      }
+      .log-time {
+        font-size: 11px;
+        color: var(--log-muted);
+        transition: color 0.3s ease;
+      }
+      .log-dur {
+        margin-left: auto;
+        font-family: monospace;
+        font-size: 11px;
+        color: var(--log-muted);
+        transition: color 0.3s ease;
+      }
+      .msg-container {
+        padding: 8px 24px;
+        text-align: center;
+        font-size: 11px;
+        color: #64748b;
+        background-color: #eff6ff;
+        border-bottom: 1px solid #dbeafe;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="status-hint" class="msg-container" style="display:none;">
+      Scraping live log data from Keka portal...
+    </div>
+
+    <div class="header">
+      <div class="header-top">
+        <span class="brand">Keka Attendance</span>
+        <div id="live-dot" class="badge-dot"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+          <div class="date-title" id="day-name">Today</div>
+          <div class="date-subtitle" id="full-date">Attendance Log Only</div>
+        </div>
+        <div class="theme-switcher">
+          <button class="theme-pill" data-theme="midnight" title="Midnight Slate" style="background: linear-gradient(135deg, #1e293b, #0f172a); border-color: #38bdf8;"></button>
+          <button class="theme-pill" data-theme="retro" title="Aesthetic Retro" style="background: linear-gradient(135deg, #fbfaf7, #f3efe6); border-color: #f26419;"></button>
+          <button class="theme-pill" data-theme="aurora" title="Electric Aurora" style="background: linear-gradient(135deg, #2d0b5a, #120a26); border-color: #ec4899;"></button>
+          <button class="theme-pill" data-theme="emerald" title="Emerald Forest" style="background: linear-gradient(135deg, #14532d, #062f22); border-color: #34d399;"></button>
+          <button class="theme-pill" data-theme="nord" title="Silver Nord" style="background: linear-gradient(135deg, #ffffff, #eceff4); border-color: #5e81ac;"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Time Remaining</span>
+        <span class="card-badge" id="work-state">ACTIVE</span>
+      </div>
+      <div class="duration" id="total-time">08:00:00<span>left</span></div>
+      
+      <!-- Leave Adjustment Badge -->
+      <div id="adjustment-badge-container" style="display: none; align-items: center; gap: 6px; margin-bottom: 12px; background-color: rgba(245, 158, 11, 0.15); border: 1px dashed rgba(245, 158, 11, 0.3); padding: 6px 10px; border-radius: 8px;">
+        <span style="width: 6px; height: 6px; border-radius: 50%; background-color: #f59e0b;"></span>
+        <span id="adjustment-badge-text" style="font-size: 10px; font-weight: 600; color: #fbbf24; letter-spacing: 0.02em; text-transform: uppercase;">Half-day Applied</span>
+      </div>
+ 
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progress-bar" style="width: 0%;"></div>
+      </div>
+      <div class="card-footer" style="margin-bottom: 8px; display: flex; justify-content: space-between;">
+        <span id="logged-time-text">Logged: 00:00:00</span>
+        <span id="shift-goal-text">Goal: 8h</span>
+        <span class="active-target" id="percent-target">0%</span>
+      </div>
+      
+      <!-- Dynamic Estimated Out Time -->
+      <div class="card-divider-row">
+        <span class="card-divider-label">Estimated Out</span>
+        <span id="estimated-out-time" class="card-divider-value">--:--</span>
+      </div>
+    </div>
+
+    <!-- Manual Early Leave Adjustment -->
+    <div class="adjustment-container">
+      <div style="display: flex; flex-direction: column;">
+        <span class="adjustment-title">Leave Early (hrs)</span>
+        <span class="adjustment-desc">Deduct from 8h goal</span>
+      </div>
+      <input type="number" id="early-leave-input" value="0.0" min="0" max="8" step="0.5" class="early-leave-input" />
+    </div>
+
+    <div class="section-title">Today's Activity</div>
+    
+    <div style="position: relative;">
+      <div class="timeline-bar"></div>
+      <div class="logs-container" id="logs-container">
+        <div style="text-align:center; padding: 20px 0; color:#94a3b8; font-size:12px;">
+          No active logs detected. Open Keka & reload.
+        </div>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
